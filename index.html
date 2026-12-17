@@ -93,13 +93,38 @@ const CTY = {
   amika:{key:'AMIKA', ngan:'Ô tô AMIKA', ten:'Công ty Cổ phần Ô tô AMIKA', noiNhap:'MISA ASP', cls:''},
   hh:{key:'HAIHAU', ngan:'AMIKA Hải Hậu', ten:'Công ty TNHH AMIKA Hải Hậu', noiNhap:'EasyInvoice', cls:'hh'}
 };
-const S = {cty:'amika', tab:'sokho', khoTab:'ngay', khoNgay:{}, tim:'', dmLoc:'all', dmTim:''};
+const S = {cty:'amika', tab:'sokho', khoTab:'ngay', tu:'', den:'', tim:'', dmLoc:'all', dmTim:''};
 
 /* ============ TIỆN ÍCH ============ */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 const isoDate=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 const TODAY=isoDate(new Date());
+S.tu=S.den=TODAY;
+/* Khoảng ngày đang xem. Cả hai trống = tất cả (kể cả dòng cũ không ghi ngày). */
+const trongKy=ngay=>(!S.tu&&!S.den)||(!!ngay&&(!S.tu||ngay>=S.tu)&&(!S.den||ngay<=S.den));
+function kyNhanh(v){
+  const d=new Date(), y=d.getFullYear(), m=d.getMonth(), f=x=>isoDate(x);
+  switch(v){
+    case 'homnay': return [TODAY,TODAY];
+    case '7ngay': return [f(new Date(y,m,d.getDate()-6)),TODAY];
+    case 'thangnay': return [f(new Date(y,m,1)),TODAY];
+    case 'thangtruoc': return [f(new Date(y,m-1,1)),f(new Date(y,m,0))];
+    case 'namnay': return [f(new Date(y,0,1)),TODAY];
+    default: return ['',''];
+  }
+}
+function moTaKy(){
+  if(!S.tu&&!S.den) return 'tất cả các ngày';
+  if(S.tu&&S.tu===S.den) return 'ngày '+vnDate(S.tu)+(S.tu===TODAY?' (hôm nay)':'');
+  return (S.tu?'từ '+vnDate(S.tu):'từ đầu')+' đến '+(S.den?vnDate(S.den):'nay');
+}
+function thanhLocKy(){
+  const nut=[['homnay','Hôm nay'],['7ngay','7 ngày qua'],['thangnay','Tháng này'],['thangtruoc','Tháng trước'],['namnay','Năm nay'],['tatca','Tất cả']];
+  return `<div class="bar"><label>Từ ngày <input type="date" id="kyTu" value="${S.tu}" max="${TODAY}"></label>
+    <label>đến ngày <input type="date" id="kyDen" value="${S.den}" max="${TODAY}"></label>
+    ${nut.map(n=>{const [a,b]=kyNhanh(n[0]); return `<button class="b sm ${a===S.tu&&b===S.den?'pri':''}" data-act="ky" data-v="${n[0]}">${n[1]}</button>`}).join('')}</div>`;
+}
 const vnDate=s=>s?s.split('-').reverse().join('/'):'(không ghi ngày)';
 const soNgay=d=>d?Math.round((Date.parse(TODAY)-Date.parse(d))/864e5):null;
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.')); return isNaN(n)?0:n};
@@ -186,20 +211,15 @@ function vSoKho(){
     Hàng xuất sẽ tự hiện trong sổ khi kết nối được ERP.</div>`;
 }
 function vKhoNgay(){
-  const E=nhatKy(), q=norm(S.tim);
-  const dates=[...new Set([TODAY,...E.map(e=>e.ngay).filter(Boolean)])].sort().reverse();
-  if(!S.khoNgay[S.cty]) S.khoNgay[S.cty]=TODAY;
-  const f=S.khoNgay[S.cty];
-  let rows;
-  if(q) rows=E.filter(e=>norm(e.loai==='nhap'?[e.x.ten,e.x.ma,e.x.ncc,e.x.hd,e.x.tenHD,e.x.ghiChu,e.x.ct].join(' '):[e.y.ten,e.y.ma,e.y.khach,e.y.so].join(' ')).includes(q));
-  else rows=f==='all'?E:E.filter(e=>e.ngay===f);
-  const dem=d=>E.filter(e=>e.ngay===d).length;
-  let h=`<div class="bar"><label>Ngày&nbsp;<select id="khoNgay" ${q?'disabled':''}><option value="all" ${f==='all'?'selected':''}>Tất cả các ngày</option>${dates.map(d=>`<option value="${d}" ${f===d?'selected':''}>${vnDate(d)}${d===TODAY?' (hôm nay)':''} – ${dem(d)} dòng</option>`).join('')}</select></label>
-    <input type="search" id="tim" placeholder="Tìm tên hàng, mã, nhà cung cấp, số HĐ…" value="${esc(S.tim)}">
-    ${q?`<span class="sub">Tìm thấy ${rows.length} dòng</span>`:''}
+  const q=norm(S.tim);
+  let rows=nhatKy().filter(e=>trongKy(e.ngay));
+  if(q) rows=rows.filter(e=>norm(e.loai==='nhap'?[e.x.ten,e.x.ma,e.x.ncc,e.x.hd,e.x.tenHD,e.x.ghiChu,e.x.ct].join(' '):[e.y.ten,e.y.ma,e.y.khach,e.y.so].join(' ')).includes(q));
+  const soNhap=rows.filter(e=>e.loai==='nhap').length, soXuat=rows.length-soNhap, soNgayCo=new Set(rows.map(e=>e.ngay).filter(Boolean)).size;
+  let h=thanhLocKy()+`<div class="bar"><input type="search" id="tim" placeholder="Tìm tên hàng, mã, nhà cung cấp, số HĐ…" value="${esc(S.tim)}">
+    <span class="sub">Đang xem <b>${moTaKy()}</b>${q?', có chữ "'+esc(S.tim)+'"':''}: ${soNhap} dòng nhập${DX?`, ${soXuat} dòng xuất`:''}${soNgayCo>1?`, trong ${soNgayCo} ngày`:''}</span>
     ${DX?'':'<span class="sub">Hàng xuất sẽ tự hiện ở đây khi kết nối được ERP.</span>'}</div>
     <div class="card"><table><tr><th>Ngày</th><th>Loại</th><th>Chứng từ</th><th>Nhà cung cấp / Khách</th><th>Tên trên chứng từ</th><th>Sản phẩm (danh mục)</th><th class="r">SL</th><th>Hóa đơn</th><th>Đã nhập<br>MISA</th></tr>`;
-  if(!rows.length) h+=`<tr><td colspan="9" class="empty">${q?'Không tìm thấy dòng nào.':'Ngày này chưa có hàng nhập hay xuất. (Sen ghi hàng nhập lúc 16h.)'}</td></tr>`;
+  if(!rows.length) h+=`<tr><td colspan="9" class="empty">${q?'Không tìm thấy dòng nào.':'Khoảng ngày này chưa có hàng nhập hay xuất. (Sen ghi hàng nhập lúc 16h.) Chị bấm "7 ngày qua" hoặc "Tháng này" để xem rộng hơn.'}</td></tr>`;
   rows.forEach(e=>{
     if(e.loai==='nhap'){
       const x=e.x, cls=x.st==='chua'||x.st==='nhap'?'nohd':x.st==='khd'?'khd':'';
@@ -221,14 +241,14 @@ function vKhoNgay(){
 function vKhoTon(N,X){
   /* Chưa có ERP: tạm gom tổng NHẬP theo tên hàng từ Excel. Tồn đầu, xuất, tồn cuối, tồn MISA chờ kết nối. */
   const g={};
-  N.forEach(x=>{const k=norm(x.ten); const z=g[k]||(g[k]={ten:x.ten, dvt:x.dvt, nhap:0, lan:0, gan:'', khd:0, tong:0}); z.nhap+=num(x.sl); z.lan++; z.tong++; if(x.st==='khd') z.khd++; if((x.ngay||'')>z.gan) z.gan=x.ngay});
+  N.filter(x=>trongKy(x.ngay)).forEach(x=>{const k=norm(x.ten); const z=g[k]||(g[k]={ten:x.ten, dvt:x.dvt, nhap:0, lan:0, gan:'', khd:0, tong:0}); z.nhap+=num(x.sl); z.lan++; z.tong++; if(x.st==='khd') z.khd++; if((x.ngay||'')>z.gan) z.gan=x.ngay});
   const all=Object.values(g).sort((a,b)=>(b.gan||'').localeCompare(a.gan||''));
   const xanh=all.filter(z=>z.khd<z.tong), xam=all.filter(z=>z.khd>0);
   const bang=(ds,cls)=>{let h=`<div class="card"><table><tr><th>Tên hàng</th><th>ĐVT</th><th class="r">Tồn đầu kỳ</th><th class="r">Nhập trong kỳ</th><th class="r">Xuất trong kỳ</th><th class="r">Tồn cuối kỳ</th>${cls?'':'<th class="r">Tồn MISA</th><th>Đối chiếu</th>'}<th>Nhập gần nhất</th></tr>`;
     if(!ds.length) h+=`<tr><td colspan="9" class="empty">Không có mặt hàng nào.</td></tr>`;
     ds.forEach(z=>h+=`<tr class="${cls}"><td>${esc(z.ten)}</td><td>${esc(z.dvt)}</td><td class="r sub">–</td><td class="r"><b>${z.nhap}</b><div class="sub">${z.lan} lần</div></td><td class="r sub">–</td><td class="r sub">–</td>${cls?'':'<td class="r sub">–</td><td><span class="tag t-grey">Chờ kết nối</span></td>'}<td class="nw">${vnDate(z.gan)}</td></tr>`);
     return h+`</table></div>`};
-  return `<div class="steps" style="margin-bottom:12px">Phần tồn kho cần danh mục và phiếu xuất từ <b>ERP</b>, tồn từ <b>MISA</b>. Trong lúc chờ kết nối, bảng dưới đây tạm tính <b>tổng hàng nhập theo từng mặt hàng</b> từ file Excel. Các cột "–" sẽ tự có số khi kết nối được.</div>
+  return thanhLocKy()+`<p class="sub">Đang xem hàng nhập <b>${moTaKy()}</b>: ${all.length} mặt hàng.</p><div class="steps" style="margin-bottom:12px">Phần tồn kho cần danh mục và phiếu xuất từ <b>ERP</b>, tồn từ <b>MISA</b>. Trong lúc chờ kết nối, bảng dưới đây tạm tính <b>tổng hàng nhập theo từng mặt hàng</b> từ file Excel. Các cột "–" sẽ tự có số khi kết nối được.</div>
     <h2 class="sec">${nhomTag(true)} Hàng có hóa đơn – đối chiếu với MISA</h2>${bang(xanh,'')}
     <h2 class="sec">${nhomTag(false)} Hàng không hóa đơn – theo dõi nội bộ (không so với MISA)</h2>${bang(xam,'khd')}
     <p class="sub">Tên hàng gom theo đúng chữ ghi trong Excel; cùng một hàng mà nhà cung cấp ghi tên khác nhau thì tạm thời vẫn tách dòng, khi kết nối ERP sẽ gom theo mã.</p>`;
@@ -289,7 +309,10 @@ function vKho(){
 /* ============ SỰ KIỆN ============ */
 function giuOTim(id){const i=document.getElementById(id); if(i){i.focus(); i.setSelectionRange(i.value.length,i.value.length)}}
 document.addEventListener('change',e=>{
-  if(e.target.id==='khoNgay'){S.khoNgay[S.cty]=e.target.value; render()}
+  if(e.target.id==='kyTu'||e.target.id==='kyDen'){
+    const v=e.target.value||'';
+    if(e.target.id==='kyTu'){S.tu=v; if(v&&S.den&&v>S.den) S.den=v} else {S.den=v; if(v&&S.tu&&v<S.tu) S.tu=v}
+    render()}
   if(e.target.id==='dmLoc'){S.dmLoc=e.target.value; render()}
 });
 document.addEventListener('input',e=>{
@@ -302,6 +325,7 @@ document.addEventListener('click',e=>{
     case 'cty': S.cty=t.dataset.v; S.tim=''; S.dmTim=''; break;
     case 'tab': S.tab=t.dataset.v; break;
     case 'ktab': S.khoTab=t.dataset.v; break;
+    case 'ky': [S.tu,S.den]=kyNhanh(t.dataset.v); break;
     case 'danhDau': {
       const ten=t.dataset.ten;
       if(!confirm(`Chuyển "${ten}" sang hàng KHÔNG có hóa đơn đầu vào?\n\nMọi lần nhập mặt hàng này sẽ thành dòng xám, không còn trong danh sách nợ hóa đơn.`)) return;
