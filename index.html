@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMIKA HÓA ĐƠN</title>
+<style>
+:root{--c:#1f5fbf;--c-soft:#e8f0fb;--ok:#1e7d3a;--ok-soft:#e5f4ea;--warn:#9a5b00;--warn-soft:#fff3dc;--err:#c62828;--err-soft:#fdeaea;--bg:#f4f5f7;--line:#dde1e6;--txt:#1d2329;--muted:#5f6b76;--grey:#4a5560;--grey-soft:#eceef0}
+body.hh{--c:#0f7a5a;--c-soft:#e2f3ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:var(--txt);background:var(--bg)}
+header{background:var(--c);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;letter-spacing:.3px}
+.cty{display:flex;gap:6px}
+.cty button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.45);padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+.cty button.on{background:#fff;color:var(--c);font-weight:600}
+.ctyname{margin-left:auto;font-size:13px;opacity:.92;text-align:right}
+.info{background:#eef4ff;color:#23406e;padding:6px 20px;font-size:13px;border-bottom:1px solid #d4e1f7}
+body.hh .info{background:#e9f6f0;color:#1d4d3c;border-bottom-color:#cde9dc}
+nav{display:flex;gap:4px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted)}
+nav button.on{color:var(--c);border-bottom-color:var(--c);font-weight:600}
+nav .soon{font-size:11px;background:var(--grey-soft);color:var(--grey);border-radius:8px;padding:1px 6px;margin-left:4px}
+main{padding:16px 20px;max-width:1500px;margin:0 auto}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar .sp{flex:1}
+button.b{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--txt)}
+button.b:hover{border-color:var(--c)}
+button.pri{background:var(--c);color:#fff;border-color:var(--c);font-weight:600}
+button.sm{padding:4px 10px;font-size:13px}
+button.danger{color:var(--err)}
+select,input[type=search]{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+input[type=search]{min-width:280px}
+.stats{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px}
+.stat span{color:var(--muted);font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.card h3{margin:0;padding:12px 14px;font-size:15px;border-bottom:1px solid var(--line);background:#fafbfc}
+h2.sec{font-size:16px;margin:18px 0 8px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#fafbfc}
+td.r,th.r{text-align:right;white-space:nowrap}
+td.nw{white-space:nowrap}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-ok{background:var(--ok-soft);color:var(--ok)}
+.t-warn{background:var(--warn-soft);color:var(--warn)}
+.t-err{background:var(--err-soft);color:var(--err)}
+.t-done{background:var(--c-soft);color:var(--c)}
+.t-grey{background:var(--grey-soft);color:var(--grey)}
+.t-blue{background:#e3edfb;color:#1f5fbf}
+.pad{padding:12px 14px}
+tr.nohd td{background:#fdeeee}
+tr.khd td{background:#f6f7f8;color:var(--grey)}
+details.gc{margin-top:4px}
+details.gc summary{cursor:pointer;color:var(--c);font-size:12px}
+details.gc div{font-size:12px;color:var(--muted);max-width:420px;margin-top:4px}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.steps{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;line-height:1.7}
+.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+.alert{background:var(--err-soft);color:var(--err);padding:10px 14px;border-radius:8px;margin-bottom:12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#263238;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>AMIKA HÓA ĐƠN</h1>
+  <div class="cty" id="cty"></div>
+  <div class="ctyname" id="ctyname"></div>
+</header>
+<div class="info" id="info"></div>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="toast"></div>
+
+<!-- Hàng NHẬP: Sen cập nhật từ 2 file Excel theo dõi nhập hàng (16h hằng ngày, hoặc bấm "Cập nhật dữ liệu web.bat") -->
+<script src="du_lieu/khoa.js"></script>
+<script src="dang_nhap.js"></script>
+<!-- Hàng XUẤT: khi kết nối được ERP, công cụ sẽ ghi file du_lieu/xuat_hang.js theo mẫu:
+     window.DU_LIEU_XUAT = {capNhat:'2026-12-20 16:00',
+       AMIKA:[{ngay:'2026-12-20', so:'DH-AMK-0153', khach:'Anh A', ten:'Tên hàng trên ERP', ma:'Mã ERP', dvt:'Bộ', sl:1, hd:'Chưa tạo HĐ'}],
+       HAIHAU:[...]}
+     Chưa có file này thì trang chỉ hiện hàng nhập. Có file là dòng Xuất tự hiện, không cần sửa trang. -->
+
+<script>
+let DN = window.DU_LIEU_NHAP || null; /* bản GitHub: nạp sau khi đăng nhập */
+const DX = window.DU_LIEU_XUAT || null;
+const CTY = {
+  amika:{key:'AMIKA', ngan:'Ô tô AMIKA', ten:'Công ty Cổ phần Ô tô AMIKA', noiNhap:'MISA ASP', cls:''},
+  hh:{key:'HAIHAU', ngan:'AMIKA Hải Hậu', ten:'Công ty TNHH AMIKA Hải Hậu', noiNhap:'EasyInvoice', cls:'hh'}
+};
+const S = {cty:'amika', tab:'sokho', khoTab:'ngay', khoNgay:{}, tim:'', dmLoc:'all', dmTim:''};
+
+/* ============ TIỆN ÍCH ============ */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+const isoDate=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const TODAY=isoDate(new Date());
+const vnDate=s=>s?s.split('-').reverse().join('/'):'(không ghi ngày)';
+const soNgay=d=>d?Math.round((Date.parse(TODAY)-Date.parse(d))/864e5):null;
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.')); return isNaN(n)?0:n};
+const nhomTag=coHD=>coHD?'<span class="tag t-blue">🔵 Có hóa đơn</span>':'<span class="tag t-grey">⚪ Không hóa đơn</span>';
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),3600)}
+
+/* Mặt hàng chị đánh dấu "không có hóa đơn đầu vào" – lưu trong trình duyệt của máy này */
+const KHD_KEY='amikahd_khonghd_';
+function marks(c=S.cty){try{return JSON.parse(localStorage.getItem(KHD_KEY+c))||{}}catch(e){return {}}}
+function saveMarks(m,c=S.cty){try{localStorage.setItem(KHD_KEY+c, JSON.stringify(m))}catch(e){toast('Trình duyệt không cho lưu. Chị báo Sen nhé.')}}
+function parseNgay(s){const mm=String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); const d=mm?`${mm[3]}-${mm[2].padStart(2,'0')}-${mm[1].padStart(2,'0')}`:''; return mm&&!isNaN(Date.parse(d))?d:null}
+
+/* ============ ĐỌC DỮ LIỆU NHẬP ============ */
+function nccRaw(g){ if(!g) return ''; const m=g.match(/^NCC\s+(.+?)(?=\s*(?:\(|–|—|:|-\s|\.\s|\.$|,|;|$))/); return m?m[1].trim():'' }
+function chungTu(g){ if(!g) return ''; const m=g.match(/(BH[_A-Z]*\d[\w-]*|HD\d{3,}|PT\d{3,}|SON\d{3,}|#\d{3,})/); return m?m[1]:'' }
+function nhapRows(c=S.cty){
+  const rs=((DN&&DN[CTY[c].key])||[]).map(x=>({...x})), mk=marks(c);
+  const names=[...new Set(rs.map(x=>nccRaw(x.ghiChu)).filter(Boolean))];
+  const canon=n=>{const k=norm(n); return names.filter(z=>z!==n&&norm(z).includes(k)).sort((a,b)=>b.length-a.length)[0]||n};
+  rs.forEach(x=>{
+    const raw=nccRaw(x.ghiChu); x.ncc=raw?canon(raw):''; x.ct=chungTu(x.ghiChu);
+    const c0=(x.hd||'').trim(), g=x.ghiChu||'', m=mk[norm(x.ten)];
+    if(c0&&!/^(chưa|không)/i.test(c0)) x.st='co';
+    else if(m&&!(m.coHDTu&&x.ngay>=m.coHDTu)){x.st='khd'; x.lyDo='Chị đánh dấu mặt hàng không có hóa đơn'}
+    else if(/^không/i.test(c0)||/không có\s*(vat|hđ|hóa đơn|hoá đơn)/i.test(g)){x.st='khd'; x.lyDo='Nhà cung cấp báo không có VAT'}
+    else if(/nháp/i.test(c0)) x.st='nhap';
+    else if(c0) x.st='chua';
+    else x.st='trong';
+    x.datHang=/mới đặt/i.test(g);
+  });
+  return rs;
+}
+const xuatRows=(c=S.cty)=>((DX&&DX[CTY[c].key])||[]).map(x=>({...x}));
+function tagHD(x){
+  switch(x.st){
+    case 'co': return `<span class="tag t-ok">HĐ ${esc(x.hd)}</span>`;
+    case 'nhap': return `<span class="tag t-err">HĐ nháp, chưa có số</span>`;
+    case 'chua': return `<span class="tag t-err">Chưa có HĐ</span>`;
+    case 'khd': return `<span class="tag t-grey">⚪ Không hóa đơn</span><div class="sub">${esc(x.lyDo)}</div>`;
+    default: return `<span class="tag t-warn">Chưa ghi số HĐ</span>`;
+  }
+}
+const ghiChu=g=>g?`<details class="gc"><summary>Ghi chú của Sen</summary><div>${esc(g)}</div></details>`:'';
+
+/* ============ GIAO DIỆN CHUNG ============ */
+function render(){
+  document.body.className=CTY[S.cty].cls;
+  document.getElementById('cty').innerHTML=Object.keys(CTY).map(c=>`<button data-act="cty" data-v="${c}" class="${c===S.cty?'on':''}">${CTY[c].ngan}</button>`).join('');
+  document.getElementById('ctyname').innerHTML=`${esc(CTY[S.cty].ten)}<br>Tạo nháp trên: <b>${CTY[S.cty].noiNhap}</b>`;
+  document.getElementById('info').innerHTML=`Hàng nhập: ${DN?`cập nhật lúc <b>${esc(DN.capNhat.slice(11))} ngày ${vnDate(DN.capNhat.slice(0,10))}</b> từ file Excel theo dõi kho`:'<b>chưa có dữ liệu</b>'} · Hàng xuất: ${DX?`cập nhật lúc <b>${esc((DX.capNhat||'').slice(11))} ngày ${vnDate((DX.capNhat||'').slice(0,10))}</b> từ ERP`:'<b>chờ kết nối ERP</b>'}`;
+  const tabs=[['don','Đơn hàng trong ngày',true],['sokho','Sổ xuất nhập kho',false],['kho','Danh mục hàng hóa',false],['nho','Tên sản phẩm đã ghi nhớ',true]];
+  document.getElementById('nav').innerHTML=tabs.map(t=>`<button data-act="tab" data-v="${t[0]}" class="${t[0]===S.tab?'on':''}">${t[1]}${t[2]?'<span class="soon">sắp có</span>':''}</button>`).join('');
+  document.getElementById('main').innerHTML=S.tab==='sokho'?vSoKho():S.tab==='kho'?vKho():vSapCo();
+}
+function vSapCo(){
+  const ten=S.tab==='don'?'Đơn hàng trong ngày':'Tên sản phẩm đã ghi nhớ';
+  return `<div class="steps"><b>${ten}</b> sẽ chạy khi kết nối được với ERP${S.tab==='don'?', MISA ASP và EasyInvoice':''}.<br>
+    Trong lúc chờ, chị xem cách phần này hoạt động ở file <b>AMIKA HÓA ĐƠN - bản chạy thử.html</b> (dữ liệu giả) cùng thư mục.</div>`;
+}
+
+/* ============ SỔ XUẤT NHẬP KHO ============ */
+function nhatKy(){
+  const E=[];
+  nhapRows().forEach(x=>E.push({loai:'nhap', x, ngay:x.ngay, r:x.r}));
+  xuatRows().forEach((y,i)=>E.push({loai:'xuat', y, ngay:y.ngay, r:i}));
+  return E.sort((a,b)=>(b.ngay||'').localeCompare(a.ngay||'')||(a.loai===b.loai?b.r-a.r:a.loai==='nhap'?-1:1));
+}
+function vSoKho(){
+  if(!DN) return `<div class="alert">Chưa đọc được dữ liệu hàng nhập (file du_lieu\\nhap_hang.js). Chị bấm đúp <b>Cập nhật dữ liệu web.bat</b> trong thư mục này rồi tải lại trang (F5), hoặc báo Sen.</div>`;
+  const N=nhapRows(), X=xuatRows(), no=N.filter(x=>x.st==='chua'||x.st==='nhap');
+  const khdSP=new Set(N.filter(x=>x.st==='khd').map(x=>norm(x.ten))).size;
+  let h='';
+  if(DN.loi&&DN.loi.length) h+=`<div class="alert">Có file chưa đọc được: ${esc(DN.loi.join('; '))}. Chị đóng file Excel đó rồi bấm "Cập nhật dữ liệu web.bat", hoặc báo Sen.</div>`;
+  h+=`<div class="stats">
+    <div class="stat"><b style="color:var(--ok)">${N.filter(x=>x.ngay===TODAY).length}</b><span>Dòng nhập hôm nay</span></div>
+    <div class="stat"><b style="color:var(--c)">${DX?X.filter(y=>y.ngay===TODAY).length:'–'}</b><span>Dòng xuất hôm nay${DX?'':' (chờ ERP)'}</span></div>
+    <div class="stat"><b style="color:var(--err)">${no.length}</b><span>Hàng đang chờ HĐ VAT</span></div>
+    <div class="stat"><b style="color:var(--grey)">–</b><span>Mặt hàng lệch MISA (chờ kết nối)</span></div>
+    <div class="stat"><b style="color:var(--grey)">${khdSP}</b><span>Mặt hàng không HĐ đang theo dõi</span></div></div>
+    <div class="legend"><span>${nhomTag(true)} theo dõi với MISA, xuất hóa đơn khi bán</span><span>${nhomTag(false)} chỉ theo dõi nội bộ, không nhập MISA, không xuất hóa đơn</span></div>
+    <div class="bar">${[['ngay','① Sổ theo ngày'],['ton','② Tồn theo mặt hàng'],['no',`③ Còn nợ hóa đơn (${no.length})`]].map(t=>`<button class="b ${S.khoTab===t[0]?'pri':''}" data-act="ktab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  h+=S.khoTab==='ngay'?vKhoNgay():S.khoTab==='ton'?vKhoTon(N,X):vKhoNo(no,N);
+  return h+`<div class="note">Hàng nhập lấy từ 2 file Excel theo dõi kho (chỉ đọc, không sửa), Sen cập nhật lúc 16h hằng ngày. Chị sửa Excel xong muốn xem ngay thì bấm đúp <b>Cập nhật dữ liệu web.bat</b> rồi nhấn F5.
+    Hàng xuất sẽ tự hiện trong sổ khi kết nối được ERP.</div>`;
+}
+function vKhoNgay(){
+  const E=nhatKy(), q=norm(S.tim);
+  const dates=[...new Set([TODAY,...E.map(e=>e.ngay).filter(Boolean)])].sort().reverse();
+  if(!S.khoNgay[S.cty]) S.khoNgay[S.cty]=TODAY;
+  const f=S.khoNgay[S.cty];
+  let rows;
+  if(q) rows=E.filter(e=>norm(e.loai==='nhap'?[e.x.ten,e.x.ma,e.x.ncc,e.x.hd,e.x.tenHD,e.x.ghiChu,e.x.ct].join(' '):[e.y.ten,e.y.ma,e.y.khach,e.y.so].join(' ')).includes(q));
+  else rows=f==='all'?E:E.filter(e=>e.ngay===f);
+  const dem=d=>E.filter(e=>e.ngay===d).length;
+  let h=`<div class="bar"><label>Ngày&nbsp;<select id="khoNgay" ${q?'disabled':''}><option value="all" ${f==='all'?'selected':''}>Tất cả các ngày</option>${dates.map(d=>`<option value="${d}" ${f===d?'selected':''}>${vnDate(d)}${d===TODAY?' (hôm nay)':''} – ${dem(d)} dòng</option>`).join('')}</select></label>
+    <input type="search" id="tim" placeholder="Tìm tên hàng, mã, nhà cung cấp, số HĐ…" value="${esc(S.tim)}">
+    ${q?`<span class="sub">Tìm thấy ${rows.length} dòng</span>`:''}
+    ${DX?'':'<span class="sub">Hàng xuất sẽ tự hiện ở đây khi kết nối được ERP.</span>'}</div>
+    <div class="card"><table><tr><th>Ngày</th><th>Loại</th><th>Chứng từ</th><th>Nhà cung cấp / Khách</th><th>Tên trên chứng từ</th><th>Sản phẩm (danh mục)</th><th class="r">SL</th><th>Hóa đơn</th><th>Đã nhập<br>MISA</th></tr>`;
+  if(!rows.length) h+=`<tr><td colspan="9" class="empty">${q?'Không tìm thấy dòng nào.':'Ngày này chưa có hàng nhập hay xuất. (Sen ghi hàng nhập lúc 16h.)'}</td></tr>`;
+  rows.forEach(e=>{
+    if(e.loai==='nhap'){
+      const x=e.x, cls=x.st==='chua'||x.st==='nhap'?'nohd':x.st==='khd'?'khd':'';
+      const pm=x.st==='khd'?'–':(x.daNhapPM?`<span class="tag t-ok">${esc(x.daNhapPM)}</span>`:'<span class="sub">chưa ghi</span>');
+      h+=`<tr class="${cls}"><td class="nw">${vnDate(x.ngay)}</td><td><span class="tag t-ok">Nhập</span></td>
+        <td>${esc(x.ct)||'<span class="sub">–</span>'}<div class="sub">Dòng Excel ${x.r}</div></td>
+        <td>${esc(x.ncc)||'<span class="sub">chưa ghi</span>'}</td>
+        <td>${esc(x.ten)}${x.tenHD?`<div class="sub">Tên trên HĐ: ${esc(x.tenHD)}</div>`:''}${x.datHang?' <span class="tag t-warn">Mới đặt, chưa nhận</span>':''}${ghiChu(x.ghiChu)}</td>
+        <td>${x.ma?esc(x.ma)+'<div class="sub">mã nhà cung cấp</div>':''}<div class="sub">Khớp danh mục khi kết nối ERP</div></td>
+        <td class="r" style="font-weight:600;color:var(--ok)">+${esc(x.sl)}</td><td>${tagHD(x)}</td><td style="text-align:center">${pm}</td></tr>`;
+    }else{
+      const y=e.y;
+      h+=`<tr><td class="nw">${vnDate(y.ngay)}</td><td><span class="tag t-done">Xuất</span></td><td>${esc(y.so)}</td><td>${esc(y.khach)}</td><td>${esc(y.ten)}</td>
+        <td>${esc(y.ma)}</td><td class="r" style="font-weight:600;color:var(--c)">−${esc(y.sl)}</td><td>${esc(y.hd)}</td><td style="text-align:center"><span class="sub">theo HĐ</span></td></tr>`;
+    }
+  });
+  return h+`</table></div><p class="sub">Dòng đỏ: nhà cung cấp chưa gửi hóa đơn VAT. Dòng xám: hàng không hóa đơn, chỉ theo dõi số lượng. Bấm "Ghi chú của Sen" để xem chi tiết phiếu, giá, giờ nhận.</p>`;
+}
+function vKhoTon(N,X){
+  /* Chưa có ERP: tạm gom tổng NHẬP theo tên hàng từ Excel. Tồn đầu, xuất, tồn cuối, tồn MISA chờ kết nối. */
+  const g={};
+  N.forEach(x=>{const k=norm(x.ten); const z=g[k]||(g[k]={ten:x.ten, dvt:x.dvt, nhap:0, lan:0, gan:'', khd:0, tong:0}); z.nhap+=num(x.sl); z.lan++; z.tong++; if(x.st==='khd') z.khd++; if((x.ngay||'')>z.gan) z.gan=x.ngay});
+  const all=Object.values(g).sort((a,b)=>(b.gan||'').localeCompare(a.gan||''));
+  const xanh=all.filter(z=>z.khd<z.tong), xam=all.filter(z=>z.khd>0);
+  const bang=(ds,cls)=>{let h=`<div class="card"><table><tr><th>Tên hàng</th><th>ĐVT</th><th class="r">Tồn đầu kỳ</th><th class="r">Nhập trong kỳ</th><th class="r">Xuất trong kỳ</th><th class="r">Tồn cuối kỳ</th>${cls?'':'<th class="r">Tồn MISA</th><th>Đối chiếu</th>'}<th>Nhập gần nhất</th></tr>`;
+    if(!ds.length) h+=`<tr><td colspan="9" class="empty">Không có mặt hàng nào.</td></tr>`;
+    ds.forEach(z=>h+=`<tr class="${cls}"><td>${esc(z.ten)}</td><td>${esc(z.dvt)}</td><td class="r sub">–</td><td class="r"><b>${z.nhap}</b><div class="sub">${z.lan} lần</div></td><td class="r sub">–</td><td class="r sub">–</td>${cls?'':'<td class="r sub">–</td><td><span class="tag t-grey">Chờ kết nối</span></td>'}<td class="nw">${vnDate(z.gan)}</td></tr>`);
+    return h+`</table></div>`};
+  return `<div class="steps" style="margin-bottom:12px">Phần tồn kho cần danh mục và phiếu xuất từ <b>ERP</b>, tồn từ <b>MISA</b>. Trong lúc chờ kết nối, bảng dưới đây tạm tính <b>tổng hàng nhập theo từng mặt hàng</b> từ file Excel. Các cột "–" sẽ tự có số khi kết nối được.</div>
+    <h2 class="sec">${nhomTag(true)} Hàng có hóa đơn – đối chiếu với MISA</h2>${bang(xanh,'')}
+    <h2 class="sec">${nhomTag(false)} Hàng không hóa đơn – theo dõi nội bộ (không so với MISA)</h2>${bang(xam,'khd')}
+    <p class="sub">Tên hàng gom theo đúng chữ ghi trong Excel; cùng một hàng mà nhà cung cấp ghi tên khác nhau thì tạm thời vẫn tách dòng, khi kết nối ERP sẽ gom theo mã.</p>`;
+}
+function vKhoNo(no,N){
+  const trong=N.filter(x=>x.st==='trong');
+  let h='';
+  if(!no.length) h+=`<div class="steps">✓ Không còn hàng nào đang chờ hóa đơn VAT. (Hàng không hóa đơn không nằm trong danh sách này.)</div>`;
+  else{
+    const nhom={}, key=x=>x.ncc||'(chưa ghi nhà cung cấp)'; no.forEach(x=>(nhom[key(x)]=nhom[key(x)]||[]).push(x));
+    const cu=ds=>Math.max(...ds.map(x=>soNgay(x.ngay)??0));
+    h+=`<p class="sub">Hàng có hóa đơn đã nhận nhưng nhà cung cấp chưa gửi HĐ VAT có số, gom theo nhà cung cấp, nợ lâu nhất ở trên. Hàng không hóa đơn không tính ở đây. Chờ quá 7 ngày tô đỏ.</p>`;
+    Object.keys(nhom).sort((a,b)=>cu(nhom[b])-cu(nhom[a])).forEach(ncc=>{
+      const ds=nhom[ncc].sort((a,b)=>(a.ngay||'').localeCompare(b.ngay||''));
+      const tin=`Chào anh/chị, bên em là ${CTY[S.cty].ten}. Bên em đã nhận các hàng sau nhưng chưa nhận được hóa đơn VAT:\n${ds.map(x=>`- Ngày ${vnDate(x.ngay)}: ${x.ten}, SL ${x.sl||''} ${x.dvt||''}${x.ct?` (phiếu ${x.ct})`:''}`).join('\n')}\nAnh/chị xuất hóa đơn giúp bên em với ạ. Em cảm ơn.`;
+      h+=`<div class="card" style="margin-bottom:12px"><h3>${esc(ncc)}</h3><table><tr><th>Ngày nhận</th><th>Phiếu</th><th>Tên hàng</th><th class="r">SL</th><th>Tình trạng</th><th>Đã chờ</th><th></th></tr>`;
+      ds.forEach(x=>{const d=soNgay(x.ngay);
+        h+=`<tr><td class="nw">${vnDate(x.ngay)}</td><td>${esc(x.ct)||'–'}<div class="sub">Dòng Excel ${x.r}</div></td><td>${esc(x.ten)}${x.datHang?' <span class="tag t-warn">Mới đặt, chưa nhận</span>':''}${ghiChu(x.ghiChu)}</td><td class="r">${esc(x.sl)} ${esc(x.dvt)}</td>
+          <td>${tagHD(x)}</td><td><span class="tag ${d>7?'t-err':'t-warn'}">${d??'?'} ngày</span></td>
+          <td><button class="b sm" data-act="danhDau" data-ten="${esc(x.ten)}">Không có HĐ</button></td></tr>`});
+      h+=`</table><details class="pad"><summary style="cursor:pointer;color:var(--c)">Tin nhắn nhắc nhà cung cấp (chị sao chép rồi tự gửi)</summary>
+        <textarea readonly style="width:100%;height:120px;margin-top:8px;font:inherit">${esc(tin)}</textarea>
+        <button class="b sm" data-act="chep" style="margin-top:6px">Sao chép tin nhắn</button></details></div>`;
+    });
+  }
+  if(trong.length) h+=`<details style="margin-top:14px"><summary style="cursor:pointer"><b>${trong.length} dòng cũ chưa ghi số hóa đơn</b> <span class="sub">(nhập trước khi Sen theo dõi, chị kiểm tra khi rảnh)</span></summary><div class="card" style="margin-top:8px"><table><tr><th>Ngày</th><th>Tên hàng</th><th class="r">SL</th><th class="r">Dòng Excel</th></tr>${trong.map(x=>`<tr><td class="nw">${vnDate(x.ngay)}</td><td>${esc(x.ten)}</td><td class="r">${esc(x.sl)} ${esc(x.dvt)}</td><td class="r">${x.r}</td></tr>`).join('')}</table></div></details>`;
+  return h;
+}
+
+/* ============ DANH MỤC HÀNG HÓA (tạm lấy từ Excel) ============ */
+function vKho(){
+  const N=nhapRows(), mk=marks(), g={};
+  N.forEach(x=>{const k=norm(x.ten); const z=g[k]||(g[k]={k, ten:x.ten, dvt:x.dvt, ma:new Set(), ncc:new Set(), gan:'', ncckhd:false}); if(x.ma) z.ma.add(x.ma); if(x.ncc) z.ncc.add(x.ncc); if((x.ngay||'')>z.gan) z.gan=x.ngay; if(x.st==='khd'&&x.lyDo.startsWith('Nhà cung cấp')) z.ncckhd=true});
+  Object.keys(mk).forEach(k=>{if(!g[k]) g[k]={k, ten:mk[k].ten, dvt:'', ma:new Set(), ncc:new Set(), gan:'', ncckhd:false}});
+  let ds=Object.values(g).map(z=>{const m=mk[z.k]; z.m=m; z.coHD=!(m&&!m.coHDTu)&&!z.ncckhd; return z});
+  const q=norm(S.dmTim);
+  if(q) ds=ds.filter(z=>norm([z.ten,[...z.ma].join(' '),[...z.ncc].join(' ')].join(' ')).includes(q));
+  if(S.dmLoc==='khd') ds=ds.filter(z=>!z.coHD||z.m);
+  ds.sort((a,b)=>(b.gan||'').localeCompare(a.gan||''));
+  let h=`<div class="bar"><span>Danh mục <b>tạm lấy từ file Excel hàng nhập</b>. Khi kết nối ERP sẽ lấy danh mục chuẩn của ERP và tồn từ MISA.</span></div>
+    <div class="legend"><span>${nhomTag(true)} theo dõi với MISA, xuất hóa đơn khi bán</span><span>${nhomTag(false)} chỉ theo dõi nội bộ</span></div>
+    <div class="bar"><input type="search" id="dmTim" placeholder="Tìm tên hàng, mã, nhà cung cấp…" value="${esc(S.dmTim)}">
+      <select id="dmLoc"><option value="all" ${S.dmLoc==='all'?'selected':''}>Tất cả mặt hàng</option><option value="khd" ${S.dmLoc==='khd'?'selected':''}>Chỉ hàng không hóa đơn</option></select>
+      <span class="sub">${ds.length} mặt hàng</span></div>
+    <div class="card"><table><tr><th>Tên hàng</th><th>Mã nhà cung cấp</th><th>Nhà cung cấp</th><th>ĐVT</th><th>Nhập gần nhất</th><th>Nhóm</th><th class="r">Tồn MISA</th><th>Đổi nhóm</th></tr>`;
+  if(!ds.length) h+=`<tr><td colspan="8" class="empty">Không có mặt hàng nào.</td></tr>`;
+  ds.forEach(z=>{
+    let nhom=nhomTag(z.coHD), btn;
+    if(z.m) nhom+=`<div class="sub">Chị đánh dấu lúc ${esc(z.m.luc)}${z.m.coHDTu?`; có HĐ từ ${vnDate(z.m.coHDTu)} (hàng nhập trước ngày này vẫn là không HĐ)`:''}</div>`;
+    else if(z.ncckhd) nhom+=`<div class="sub">Nhà cung cấp báo không có VAT cho lần nhập này</div>`;
+    if(z.m) btn=`<button class="b sm" data-act="coHDTu" data-k="${esc(z.k)}">${z.m.coHDTu?'Đổi ngày có HĐ':'Chuyển sang Có hóa đơn'}</button><div class="sub"><a style="color:var(--err);cursor:pointer;text-decoration:underline" data-act="boDanhDau" data-k="${esc(z.k)}">Bỏ đánh dấu (bấm nhầm)</a></div>`;
+    else btn=`<button class="b sm" data-act="danhDau" data-ten="${esc(z.ten)}">Chuyển sang Không hóa đơn</button>`;
+    h+=`<tr class="${z.coHD?'':'khd'}"><td>${esc(z.ten)}</td><td>${esc([...z.ma].join(', '))}</td><td>${esc([...z.ncc].join(', '))}</td><td>${esc(z.dvt)}</td><td class="nw">${vnDate(z.gan)}</td><td>${nhom}</td><td class="r sub">chờ MISA</td><td>${btn}</td></tr>`;
+  });
+  return h+`</table></div><p class="sub">Khi một mặt hàng không hóa đơn bắt đầu có hóa đơn: bấm "Chuyển sang Có hóa đơn" và gõ ngày bắt đầu. Hàng nhập từ ngày đó trở đi là hàng có hóa đơn. Đánh dấu lưu trong Chrome của máy này.</p>`;
+}
+
+/* ============ SỰ KIỆN ============ */
+function giuOTim(id){const i=document.getElementById(id); if(i){i.focus(); i.setSelectionRange(i.value.length,i.value.length)}}
+document.addEventListener('change',e=>{
+  if(e.target.id==='khoNgay'){S.khoNgay[S.cty]=e.target.value; render()}
+  if(e.target.id==='dmLoc'){S.dmLoc=e.target.value; render()}
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id; if(id!=='tim'&&id!=='dmTim') return;
+  S[id]=e.target.value; clearTimeout(S.th); S.th=setTimeout(()=>{render(); giuOTim(id)},300);
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  switch(t.dataset.act){
+    case 'cty': S.cty=t.dataset.v; S.tim=''; S.dmTim=''; break;
+    case 'tab': S.tab=t.dataset.v; break;
+    case 'ktab': S.khoTab=t.dataset.v; break;
+    case 'danhDau': {
+      const ten=t.dataset.ten;
+      if(!confirm(`Chuyển "${ten}" sang hàng KHÔNG có hóa đơn đầu vào?\n\nMọi lần nhập mặt hàng này sẽ thành dòng xám, không còn trong danh sách nợ hóa đơn.`)) return;
+      const m=marks(); m[norm(ten)]={ten, luc:new Date().toLocaleString('vi-VN')}; saveMarks(m);
+      toast(`Đã chuyển "${ten}" sang hàng không có hóa đơn.`); break}
+    case 'boDanhDau': {
+      const m=marks(), k=t.dataset.k; if(!m[k]) return;
+      if(!confirm(`Bỏ đánh dấu "${m[k].ten}"? Mặt hàng này sẽ quay lại thành hàng có hóa đơn.`)) return;
+      delete m[k]; saveMarks(m); toast('Đã bỏ đánh dấu.'); break}
+    case 'coHDTu': {
+      const m=marks(), k=t.dataset.k; if(!m[k]) return;
+      const s=prompt(`"${m[k].ten}" bắt đầu có hóa đơn từ ngày nào?\n(gõ ngày/tháng/năm, ví dụ ${vnDate(TODAY)}). Để trống = vẫn không có HĐ.`, m[k].coHDTu?vnDate(m[k].coHDTu):vnDate(TODAY));
+      if(s===null) return;
+      if(!s.trim()){delete m[k].coHDTu; saveMarks(m); toast('Đã đặt lại: không có HĐ.'); break}
+      const ngay=parseNgay(s);
+      if(!ngay){toast(`Ngày chưa đúng. Chị gõ theo dạng ${vnDate(TODAY)}.`); return}
+      if(ngay>TODAY){toast('Chưa chọn được ngày trong tương lai.'); return}
+      m[k].coHDTu=ngay; saveMarks(m); toast(`Từ ${vnDate(ngay)}, "${m[k].ten}" được tính là hàng có hóa đơn.`); break}
+    case 'chep': {
+      const ta=t.parentElement.querySelector('textarea'); ta.select();
+      (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>toast('Đã sao chép. Chị dán vào Zalo nhà cung cấp.')).catch(()=>{document.execCommand('copy'); toast('Đã sao chép.')});
+      return}
+    default: return;
+  }
+  render();
+});
+/* Bản trên máy: hiện ngay. Bản GitHub: chờ đăng nhập, mở khóa dữ liệu rồi mới hiện. */
+if(window.CHO_DANG_NHAP) window.CHO_DANG_NHAP(d=>{DN=d; render()});
+else render();
+</script>
+</body>
+</html>
